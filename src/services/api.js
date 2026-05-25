@@ -1,8 +1,8 @@
 import axios from 'axios';
 import { notificationBus } from './notificationBus';
 
-// Change this to change the API base URL
-const BASE_URL = import.meta.env.PROD ? 'https://ach.runasp.net/api' : '/api';
+// Always use relative /api path so that local Vite proxy or production Vercel rewrites proxy the requests to bypass CORS
+const BASE_URL = '/api';
 
 const api = axios.create({
     baseURL: BASE_URL,
